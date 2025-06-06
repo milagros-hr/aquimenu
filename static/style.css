@@ -345,7 +345,8 @@ body.menu-page {
     color: #333;
 }
 
-.form-group input {
+.form-group input,
+.form-group select {
     width: 100%;
     padding: 12px 15px;
     border: 2px solid #f8d94d;
@@ -353,9 +354,11 @@ body.menu-page {
     font-size: 1rem;
     transition: border-color 0.3s ease;
     box-sizing: border-box;
+    background-color: white;
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus {
     border-color: #e8c23c;
     outline: none;
     box-shadow: 0 0 5px rgba(248, 217, 77, 0.3);

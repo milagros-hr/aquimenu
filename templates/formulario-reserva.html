@@ -41,6 +41,29 @@
                     <input type="tel" id="telefono" name="telefono" required placeholder="999 999 999">
                 </div>
 
+                <div class="form-group">
+                    <label for="hora_recojo">Hora de Recojo:</label>
+                    <select id="hora_recojo" name="hora_recojo" required>
+                        <option value="">Selecciona una hora</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="12:30">12:30 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="13:30">1:30 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="14:30">2:30 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="punto_recojo">Punto de Recojo:</label>
+                    <select id="punto_recojo" name="punto_recojo" required>
+                        <option value="">Selecciona un punto</option>
+                        <option value="Punto 2">Punto 2</option>
+                        <option value="Punto 7">Punto 7</option>
+                    </select>
+                </div>
+
                 <div class="form-actions">
                     <button type="submit" class="btn-confirmar">Confirmar Reserva</button>
                     <a href="/" class="btn-cancelar">Cancelar</a>

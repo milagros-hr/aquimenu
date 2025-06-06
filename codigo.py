@@ -108,9 +108,11 @@ def hacer_reserva(plato):
         nombre = request.form.get('nombre', '').strip()
         correo = request.form.get('correo', '').strip()
         telefono = request.form.get('telefono', '').strip()
+        hora_recojo = request.form.get('hora_recojo', '').strip()
+        punto_recojo = request.form.get('punto_recojo', '').strip()
         
         # Validación simple: verificar que todos los campos estén llenos
-        if not nombre or not correo or not telefono:
+        if not nombre or not correo or not telefono or not hora_recojo or not punto_recojo:
             return render_template('formulario-reserva.html', plato=plato, 
                                  error="Por favor, completa todos los campos")
         
@@ -129,13 +131,14 @@ def hacer_reserva(plato):
             writer = csv.writer(f)
             # Si es la primera reserva, crear la cabecera del CSV
             if not existe:
-                writer.writerow(['Nombre', 'Correo', 'Teléfono', 'Plato', 'Fecha y Hora'])
+                writer.writerow(['Nombre', 'Correo', 'Teléfono', 'Plato', 'Hora de Recojo', 'Punto de Recojo', 'Fecha y Hora'])
             # Agregar la nueva reserva al archivo
-            writer.writerow([nombre, correo, telefono, plato, fecha_hora])
+            writer.writerow([nombre, correo, telefono, plato, hora_recojo, punto_recojo, fecha_hora])
 
         # Mostrar página de confirmación con los datos de la reserva
         return render_template('confirmacion.html', plato=plato, nombre=nombre, 
-                             correo=correo, telefono=telefono, fecha_hora=fecha_hora)
+                             correo=correo, telefono=telefono, hora_recojo=hora_recojo, 
+                             punto_recojo=punto_recojo, fecha_hora=fecha_hora)
 
     # Si es una petición GET, mostrar el formulario de reserva
     return render_template('formulario-reserva.html', plato=plato)
