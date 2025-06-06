@@ -29,5 +29,21 @@
         
         <a href="/nosotros" class="triangulo-abajo"></a>
     </header>
+    <div class="chatbot-container">
+        <div class="chatbot-header">🤖 Chatbot Aquimenu</div>
+        <div class="chatbot-body" id="chatbot-body">
+            <div class="chatbot-message bot">¡Hola! ¿En qué puedo ayudarte?</div>
+            {% if pregunta and respuesta %}
+                <div class="chatbot-message user">{{ pregunta }}</div>
+                <div class="chatbot-message bot">{{ respuesta|safe }}</div>
+            {% endif %}
+        </div>
+        <div class="chatbot-questions">
+            <a href="/?q=0"><button>¿Dónde encuentro el menú?</button></a>
+            <a href="/?q=1"><button>¿Cómo hago una reserva?</button></a>
+            <a href="/?q=2"><button>¿Cuáles son los horarios de atención?</button></a>
+            <a href="/?q=3"><button>¿Dónde puedo ver mis reservas?</button></a>
+        </div>
+    </div>
 </body>
 </html>

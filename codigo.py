@@ -10,7 +10,26 @@ app = Flask(__name__)
 # Ruta principal - Página de inicio
 @app.route('/')
 def home():
-    return render_template('code.html')  # Muestra la página principal
+    preguntas = [
+        "¿Dónde encuentro el menú?",
+        "¿Cómo hago una reserva?",
+        "¿Cuáles son los horarios de atención?",
+        "¿Dónde puedo ver mis reservas?"
+    ]
+    respuestas = [
+        "En la opción <b>MENÚ SEMANAL</b> encontrarás nuestra variedad de platillos exquisitos.",
+        "Haz clic en <b>RESERVAR</b>, elige tu plato favorito y completa el formulario.",
+        "Atendemos de lunes a viernes, de 12:00 p.m. a 3:00 p.m.",
+        "Por ahora, las reservas solo se pueden ver al momento de hacerlas. ¡Pronto tendremos más funciones!"
+    ]
+    q = request.args.get('q')
+    pregunta = respuesta = None
+    if q is not None and q.isdigit():
+        idx = int(q)
+        if 0 <= idx < len(preguntas):
+            pregunta = preguntas[idx]
+            respuesta = respuestas[idx]
+    return render_template('code.html', pregunta=pregunta, respuesta=respuesta)
 
 # Ruta para reservar - ahora incluye la funcionalidad del menú
 @app.route('/reservar', methods=['GET', 'POST'])
@@ -52,6 +71,7 @@ def reservar():
     # Obtener el menú del día actual
     menu_items = menus_semanales[dia_actual]
     return render_template('reservar.html', menu_items=menu_items)
+#Ruta para la observación de los menus  
 @app.route('/menu')
 def menu_semanal():
     menus_semanales = {
@@ -72,12 +92,13 @@ def menu_semanal():
             {"name": "Jueves Opción 2", "description": "Pachamanca a la Olla", "precio": 11, "image": "jueves2.png"}
         ],
         4: [  # Viernes
-            {"name": "Viernes Opción 1", "description": "Tallarines verdes con pollo al horno y huancaina", "precio": 11, "image": "viernes1.png"},
-            {"name": "Viernes Opción 2", "description": "Pure con lomo saltado", "precio": 11, "image": "viernes2.png"}
+            {"name": "Viernes Opción 1", "description": "Pure con lomo saltado", "precio": 11, "image": "viernes1.png"},
+            {"name": "Viernes Opción 2", "description": "Tallarines verdes con pollo al horno y huancaina", "precio": 11, "image": "viernes2.png"}
         ]
     }
     dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
     return render_template('menu.html', menus_semanales=menus_semanales, dias=dias)
+
 # Ruta para procesar la reserva de un plato específico
 @app.route('/hacer-reserva/<plato>', methods=['GET', 'POST'])
 def hacer_reserva(plato):

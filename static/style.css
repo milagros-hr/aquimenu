@@ -689,4 +689,76 @@ body.menu-page {
     background-color: #e8c23c;
     transform: translateY(-2px);
 }
-
+/* =======================
+   CHATBOT LATERAL
+   ======================= */
+.chatbot-container {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    width: 320px;
+    background: rgba(255,255,255,0.98);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    z-index: 999;
+    font-family: 'Roboto', Arial, sans-serif;
+    overflow: hidden;
+}
+.chatbot-header {
+    background: #f8d94d;
+    color: #222;
+    padding: 15px;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+.chatbot-body {
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 15px;
+    font-size: 1rem;
+}
+.chatbot-message {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    max-width: 90%;
+}
+.chatbot-message.bot {
+    background: #f8d94d;
+    color: #222;
+    align-self: flex-start;
+}
+.chatbot-message.user {
+    background: #e0e0e0;
+    color: #333;
+    align-self: flex-end;
+    text-align: right;
+}
+.chatbot-questions {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.chatbot-questions button {
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+.chatbot-questions button:hover {
+    background: #f8d94d;
+    color: #222;
+}
+@media (max-width: 900px) {
+    .chatbot-container {
+        position: static;
+        width: 100%;
+        margin: 20px auto;
+    }
+}
