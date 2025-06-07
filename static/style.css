@@ -536,6 +536,63 @@ body.menu-page {
     transform: translateY(-2px);
 }
 
+.ubicacion-finder {
+    text-align: center;
+    margin: 3rem 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-encontrar {
+    background-color: #FF6B35;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-encontrar:hover {
+    background-color: #E55A2B;
+    transform: translateY(-2px);
+}
+
+.btn-encontrar:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.resultado-cercano {
+    margin-top: 1.5rem;
+}
+
+.punto-cercano {
+    background-color: #f0f9ff;
+    border: 2px solid #4CAF50;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.punto-cercano h3 {
+    color: #4CAF50;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.punto-cercano p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+}
+
 /* =======================
    PÁGINA NOSOTROS
    ======================= */

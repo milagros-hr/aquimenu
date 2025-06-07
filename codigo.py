@@ -1,8 +1,9 @@
-from flask import Flask, render_template, request, send_file
+from flask import Flask, render_template, request, send_file, jsonify
 from datetime import datetime
 import pytz
 import csv
 import os
+import math
 
 # Crear la aplicación Flask
 app = Flask(__name__)
@@ -205,6 +206,64 @@ def nosotros():
 @app.route('/ubicanos')
 def ubicanos():
     return render_template('ubicanos.html')
+
+# Ruta para calcular el punto de recojo más cercano
+@app.route('/calcular-cercano', methods=['POST'])
+def calcular_cercano():
+    data = request.get_json()
+    user_lat = data['lat']
+    user_lng = data['lng']
+    
+    # Coordenadas de los puntos de recojo
+    puntos = [
+        {
+            "nombre": "Puerta 2",
+            "lat": -12.045976,
+            "lng": -77.085293,
+            "direccion": "Prta 2, Lima 15081"
+        },
+        {
+            "nombre": "Puerta 7", 
+            "lat": -12.045786,
+            "lng": -77.082550,
+            "direccion": "Frente de la puerta 7 - UNMSM, Av. Amezaga 56, Lima 15081"
+        }
+    ]
+    
+    # Función para calcular distancia usando fórmula Haversine
+    def calcular_distancia(lat1, lng1, lat2, lng2):
+        # Radio de la Tierra en km
+        R = 6371
+        
+        # Convertir grados a radianes
+        lat1_rad = math.radians(lat1)
+        lng1_rad = math.radians(lng1)
+        lat2_rad = math.radians(lat2)
+        lng2_rad = math.radians(lng2)
+        
+        # Diferencias
+        dlat = lat2_rad - lat1_rad
+        dlng = lng2_rad - lng1_rad
+        
+        # Fórmula Haversine
+        a = math.sin(dlat/2)**2 + math.cos(lat1_rad) * math.cos(lat2_rad) * math.sin(dlng/2)**2
+        c = 2 * math.atan2(math.sqrt(a), math.sqrt(1-a))
+        distancia = R * c
+        
+        return distancia
+    
+    # Calcular distancias y encontrar el más cercano
+    punto_cercano = None
+    distancia_minima = float('inf')
+    
+    for punto in puntos:
+        distancia = calcular_distancia(user_lat, user_lng, punto['lat'], punto['lng'])
+        if distancia < distancia_minima:
+            distancia_minima = distancia
+            punto_cercano = punto
+            punto_cercano['distancia'] = round(distancia, 2)
+    
+    return jsonify(punto_cercano)
 
 # Ejecutar la aplicación Flask
 if __name__ == '__main__':

@@ -61,9 +61,63 @@
             </div>
         </div>
 
+        <div class="ubicacion-finder">
+            <button id="encontrarCercano" class="btn-encontrar">📍 Encontrar Punto Más Cercano</button>
+            <div id="resultado" class="resultado-cercano"></div>
+        </div>
+
         <div class="navigation">
             <a href="/" class="btn-atras">← Volver al Inicio</a>
         </div>
+
+        <script>
+        const puntos = [
+            {nombre: "Puerta 2", lat: -12.045976, lng: -77.085293, direccion: "Prta 2, Lima 15081"},
+            {nombre: "Puerta 7", lat: -12.045786, lng: -77.082550, direccion: "Frente de la puerta 7 - UNMSM, Av. Amezaga 56, Lima 15081"}
+        ];
+
+        document.getElementById('encontrarCercano').addEventListener('click', function() {
+            if ("geolocation" in navigator) {
+                this.innerHTML = "🔍 Buscando tu ubicación...";
+                this.disabled = true;
+                
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+                    
+                    fetch('/calcular-cercano', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({lat: userLat, lng: userLng})
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('resultado').innerHTML = `
+                            <div class="punto-cercano">
+                                <h3>🎯 Punto más cercano:</h3>
+                                <p><strong>${data.nombre}</strong></p>
+                                <p>${data.direccion}</p>
+                                <p>Distancia: <strong>${data.distancia} km</strong></p>
+                            </div>
+                        `;
+                        document.getElementById('encontrarCercano').innerHTML = "📍 Encontrar Punto Más Cercano";
+                        document.getElementById('encontrarCercano').disabled = false;
+                    })
+                    .catch(error => {
+                        document.getElementById('resultado').innerHTML = '<p style="color: red;">Error al calcular distancia</p>';
+                        document.getElementById('encontrarCercano').innerHTML = "📍 Encontrar Punto Más Cercano";
+                        document.getElementById('encontrarCercano').disabled = false;
+                    });
+                }, function(error) {
+                    document.getElementById('resultado').innerHTML = '<p style="color: red;">No se pudo obtener tu ubicación. Activa el GPS y permite el acceso.</p>';
+                    document.getElementById('encontrarCercano').innerHTML = "📍 Encontrar Punto Más Cercano";
+                    document.getElementById('encontrarCercano').disabled = false;
+                });
+            } else {
+                document.getElementById('resultado').innerHTML = '<p style="color: red;">Tu navegador no soporta geolocalización</p>';
+            }
+        });
+        </script>
     </div>
 </body>
 </html>
