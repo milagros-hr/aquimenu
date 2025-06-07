@@ -63,8 +63,9 @@ def reservar():
 
     # Obtener el día de la semana (0 = Lunes, 6 = Domingo)
     lima = pytz.timezone('America/Lima')
-    dia_actual = datetime.now(lima).weekday()
-
+    #dia_actual = datetime.now(lima).weekday()
+    dia_actual =1
+    
     # Si es fin de semana (5=Sábado, 6=Domingo), no hay servicio
     if dia_actual >= 5:
         return render_template('reservar.html', menu_items=None, 
