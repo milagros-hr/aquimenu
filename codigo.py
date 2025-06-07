@@ -103,6 +103,42 @@ def menu_semanal():
 # Ruta para procesar la reserva de un plato específico
 @app.route('/hacer-reserva/<plato>', methods=['GET', 'POST'])
 def hacer_reserva(plato):
+    # Obtener el día actual para buscar el nombre real del plato
+    lima = pytz.timezone('America/Lima')
+    dia_actual = datetime.now(lima).weekday()
+    
+    # Diccionario con los menús para cada día de la semana
+    menus_semanales = {
+        0: [  # Lunes
+            {"name": "Lunes Opción 1", "description": "Seco con Frejoles", "precio": 11, "image": "lunes1.png"},
+            {"name": "Lunes Opción 2", "description": "Tallarines verdes con pollo a la olla", "precio": 11, "image": "lunes2.png"}
+        ],
+        1: [  # Martes
+            {"name": "Martes Opción 1", "description": "Chicharron de pollo con papas y arroz", "precio": 11, "image": "martes1.png"},
+            {"name": "Martes Opción 2", "description": "Ensalada rusa con milanesa", "precio": 11, "image": "martes2.png"}
+        ],
+        2: [  # Miércoles
+            {"name": "Miércoles Opción 1", "description": "Arroz Chaufa con cecina", "precio": 11, "image": "miercoles1.png"},
+            {"name": "Miércoles Opción 2", "description": "Macarrones con Pollo", "precio": 11, "image": "miercoles2.png"}
+        ],
+        3: [  # Jueves
+            {"name": "Jueves Opción 1", "description": "Tallarines a la Bolognesa", "precio": 11, "image": "jueves1.png"},
+            {"name": "Jueves Opción 2", "description": "Pachamanca a la Olla", "precio": 11, "image": "jueves2.png"}
+        ],
+        4: [  # Viernes
+            {"name": "Viernes Opción 1", "description": "Tallarines verdes con pollo al horno y huancaina", "precio": 11, "image": "viernes1.png"},
+            {"name": "Viernes Opción 2", "description": "Pure con lomo saltado", "precio": 11, "image": "viernes2.png"}
+        ]
+    }
+    
+    # Buscar el nombre real del plato
+    nombre_real_plato = plato
+    if dia_actual in menus_semanales:
+        for item in menus_semanales[dia_actual]:
+            if item["name"] == plato:
+                nombre_real_plato = item["description"]
+                break
+    
     # Si el usuario envía el formulario (método POST)
     if request.method == 'POST':
         # Obtener los datos del formulario y eliminar espacios en blanco
@@ -114,11 +150,10 @@ def hacer_reserva(plato):
         
         # Validación simple: verificar que todos los campos estén llenos
         if not nombre or not correo or not telefono or not hora_recojo or not punto_recojo:
-            return render_template('formulario-reserva.html', plato=plato, 
+            return render_template('formulario-reserva.html', plato=nombre_real_plato, 
                                  error="Por favor, completa todos los campos")
         
         # Obtener la fecha y hora actual para la reserva
-        lima = pytz.timezone('America/Lima')
         fecha_hora = datetime.now(lima).strftime('%Y-%m-%d %H:%M:%S')
 
         
@@ -133,16 +168,16 @@ def hacer_reserva(plato):
             # Si es la primera reserva, crear la cabecera del CSV
             if not existe:
                 writer.writerow(['Nombre', 'Correo', 'Teléfono', 'Plato', 'Hora de Recojo', 'Punto de Recojo', 'Fecha y Hora'])
-            # Agregar la nueva reserva al archivo
-            writer.writerow([nombre, correo, telefono, plato, hora_recojo, punto_recojo, fecha_hora])
+            # Agregar la nueva reserva al archivo usando el nombre real del plato
+            writer.writerow([nombre, correo, telefono, nombre_real_plato, hora_recojo, punto_recojo, fecha_hora])
 
         # Mostrar página de confirmación con los datos de la reserva
-        return render_template('confirmacion.html', plato=plato, nombre=nombre, 
+        return render_template('confirmacion.html', plato=nombre_real_plato, nombre=nombre, 
                              correo=correo, telefono=telefono, hora_recojo=hora_recojo, 
                              punto_recojo=punto_recojo, fecha_hora=fecha_hora)
 
     # Si es una petición GET, mostrar el formulario de reserva
-    return render_template('formulario-reserva.html', plato=plato)
+    return render_template('formulario-reserva.html', plato=nombre_real_plato)
 
 # Ruta para manejar la selección de un plato (opcional, no se usa actualmente)
 @app.route('/seleccionar/<plato>', methods=['POST'])
