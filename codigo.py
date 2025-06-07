@@ -141,6 +141,7 @@ def hacer_reserva(plato):
     
     # Si el usuario envía el formulario (método POST)
     if request.method == 'POST':
+
         # Obtener los datos del formulario y eliminar espacios en blanco
         nombre = request.form.get('nombre', '').strip()
         correo = request.form.get('correo', '').strip()
