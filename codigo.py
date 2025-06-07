@@ -94,10 +94,13 @@ def hacer_reserva(plato):
     
     # Buscar el nombre real del plato (descripción)
     nombre_real_plato = plato  # fallback al nombre original
+    nombre_plato_mostrar = plato  # para mostrar en el form
+    
     if dia_actual in menus_semanales:
         for item in menus_semanales[dia_actual]:
             if item["name"] == plato:
-                nombre_real_plato = item["description"]
+                nombre_real_plato = item["description"]  # para guardar en CSV
+                nombre_plato_mostrar = item["description"]  # para mostrar
                 break
     
     # Si el usuario envía el formulario (método POST)
@@ -134,12 +137,12 @@ def hacer_reserva(plato):
             writer.writerow([nombre, correo, telefono, nombre_real_plato, hora_recojo, punto_recojo, fecha_hora])
 
         # Mostrar página de confirmación con los datos de la reserva
-        return render_template('confirmacion.html', plato=nombre_real_plato, nombre=nombre, 
+        return render_template('confirmacion.html', plato=nombre_plato_mostrar, nombre=nombre, 
                              correo=correo, telefono=telefono, hora_recojo=hora_recojo, 
                              punto_recojo=punto_recojo, fecha_hora=fecha_hora)
 
     # Si es una petición GET, mostrar el formulario de reserva
-    return render_template('formulario-reserva.html', plato=nombre_real_plato)
+    return render_template('formulario-reserva.html', plato=nombre_plato_mostrar)
 
 # Ruta para manejar la selección de un plato (opcional, no se usa actualmente)
 @app.route('/seleccionar/<plato>', methods=['POST'])
