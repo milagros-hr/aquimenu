@@ -92,8 +92,8 @@ def hacer_reserva(plato):
     # Obtener el diccionario de menús
     menus_semanales = obtener_menus_semanales()
     
-    # Buscar el nombre real del plato
-    nombre_real_plato = plato
+    # Buscar el nombre real del plato (descripción)
+    nombre_real_plato = plato  # fallback al nombre original
     if dia_actual in menus_semanales:
         for item in menus_semanales[dia_actual]:
             if item["name"] == plato:
