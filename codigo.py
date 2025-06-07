@@ -201,6 +201,11 @@ def borrar_reservas():
 def nosotros():
     return render_template('nosotros.html')
 
+# Ruta para la página "Ubicanos"
+@app.route('/ubicanos')
+def ubicanos():
+    return render_template('ubicanos.html')
+
 # Ejecutar la aplicación Flask
 if __name__ == '__main__':
     # Obtener el puerto desde las variables de entorno o usar 3000 por defecto

@@ -454,6 +454,89 @@ body.menu-page {
 }
 
 /* =======================
+   PÁGINA UBICANOS
+   ======================= */
+
+.ubicanos-body {
+    background-image: url('/static/images/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.ubicanos-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.ubicaciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 3rem;
+    margin: 3rem 0;
+}
+
+.ubicacion-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ubicacion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ubicacion-card h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.mapa-container {
+    margin-bottom: 1.5rem;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ubicacion-info {
+    text-align: center;
+}
+
+.ubicacion-info p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 1rem;
+    font-family: 'Roboto', sans-serif;
+}
+
+.btn-direcciones {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-direcciones:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}
+
+/* =======================
    PÁGINA NOSOTROS
    ======================= */
 
