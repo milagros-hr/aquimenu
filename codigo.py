@@ -8,6 +8,31 @@ import math
 # Crear la aplicación Flask
 app = Flask(__name__)
 
+# Función para obtener el diccionario de menús (evita repetición)
+def obtener_menus_semanales():
+    return {
+        0: [  # Lunes
+            {"name": "Lunes Opción 1", "description": "Seco con Frejoles", "precio": 11, "image": "lunes1.png"},
+            {"name": "Lunes Opción 2", "description": "Tallarines verdes con pollo a la olla", "precio": 11, "image": "lunes2.png"}
+        ],
+        1: [  # Martes
+            {"name": "Martes Opción 1", "description": "Chicharron de pollo con papas y arroz", "precio": 11, "image": "martes1.png"},
+            {"name": "Martes Opción 2", "description": "Ensalada rusa con milanesa", "precio": 11, "image": "martes2.png"}
+        ],
+        2: [  # Miércoles
+            {"name": "Miércoles Opción 1", "description": "Arroz Chaufa con cecina", "precio": 11, "image": "miercoles1.png"},
+            {"name": "Miércoles Opción 2", "description": "Macarrones con Pollo", "precio": 11, "image": "miercoles2.png"}
+        ],
+        3: [  # Jueves
+            {"name": "Jueves Opción 1", "description": "Tallarines a la Bolognesa", "precio": 11, "image": "jueves1.png"},
+            {"name": "Jueves Opción 2", "description": "Pachamanca a la Olla", "precio": 11, "image": "jueves2.png"}
+        ],
+        4: [  # Viernes
+            {"name": "Viernes Opción 1", "description": "Tallarines verdes con pollo al horno y huancaina", "precio": 11, "image": "viernes1.png"},
+            {"name": "Viernes Opción 2", "description": "Pure con lomo saltado", "precio": 11, "image": "viernes2.png"}
+        ]
+    }
+
 # Ruta principal - Página de inicio
 @app.route('/')
 def home():
@@ -45,58 +70,14 @@ def reservar():
         return render_template('reservar.html', menu_items=None, 
                              mensaje="Lo sentimos, solo atendemos de lunes a viernes.")
 
-    # Diccionario con los menús para cada día de la semana
-    menus_semanales = {
-        0: [  # Lunes
-            {"name": "Lunes Opción 1", "description": "Seco con Frejoles", "precio": 11, "image": "lunes1.png"},
-            {"name": "Lunes Opción 2", "description": "Tallarines verdes con pollo a la olla", "precio": 11, "image": "lunes2.png"}
-        ],
-        1: [  # Martes
-            {"name": "Martes Opción 1", "description": "Chicharron de pollo con papas y arroz", "precio": 11, "image": "martes1.png"},
-            {"name": "Martes Opción 2", "description": "Ensalada rusa con milanesa", "precio": 11, "image": "martes2.png"}
-        ],
-        2: [  # Miércoles
-            {"name": "Miércoles Opción 1", "description": "Arroz Chaufa con cecina", "precio": 11, "image": "miercoles1.png"},
-            {"name": "Miércoles Opción 2", "description": "Macarrones con Pollo", "precio": 11, "image": "miercoles2.png"}
-        ],
-        3: [  # Jueves
-            {"name": "Jueves Opción 1", "description": "Tallarines a la Bolognesa", "precio": 11, "image": "jueves1.png"},
-            {"name": "Jueves Opción 2", "description": "Pachamanca a la Olla", "precio": 11, "image": "jueves2.png"}
-        ],
-        4: [  # Viernes
-            {"name": "Viernes Opción 1", "description": "Tallarines verdes con pollo al horno y huancaina", "precio": 11, "image": "viernes1.png"},
-            {"name": "Viernes Opción 2", "description": "Pure con lomo saltado", "precio": 11, "image": "viernes2.png"}
-        ]
-    }
-
     # Obtener el menú del día actual
+    menus_semanales = obtener_menus_semanales()
     menu_items = menus_semanales[dia_actual]
     return render_template('reservar.html', menu_items=menu_items)
 #Ruta para la observación de los menus  
 @app.route('/menu')
 def menu_semanal():
-    menus_semanales = {
-        0: [  # Lunes
-            {"name": "Lunes Opción 1", "description": "Seco con Frejoles", "precio": 11, "image": "lunes1.png"},
-            {"name": "Lunes Opción 2", "description": "Tallarines verdes con pollo a la olla", "precio": 11, "image": "lunes2.png"}
-        ],
-        1: [  # Martes
-            {"name": "Martes Opción 1", "description": "Chicharron de pollo con papas y arroz", "precio": 11, "image": "martes1.png"},
-            {"name": "Martes Opción 2", "description": "Ensalada rusa con milanesa", "precio": 11, "image": "martes2.png"}
-        ],
-        2: [  # Miércoles
-            {"name": "Miércoles Opción 1", "description": "Arroz Chaufa con cecina", "precio": 11, "image": "miercoles1.png"},
-            {"name": "Miércoles Opción 2", "description": "Macarrones con Pollo", "precio": 11, "image": "miercoles2.png"}
-        ],
-        3: [  # Jueves
-            {"name": "Jueves Opción 1", "description": "Tallarines a la Bolognesa", "precio": 11, "image": "jueves1.png"},
-            {"name": "Jueves Opción 2", "description": "Pachamanca a la Olla", "precio": 11, "image": "jueves2.png"}
-        ],
-        4: [  # Viernes
-            {"name": "Viernes Opción 1", "description": "Pure con lomo saltado", "precio": 11, "image": "viernes1.png"},
-            {"name": "Viernes Opción 2", "description": "Tallarines verdes con pollo al horno y huancaina", "precio": 11, "image": "viernes2.png"}
-        ]
-    }
+    menus_semanales = obtener_menus_semanales()
     dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
     return render_template('menu.html', menus_semanales=menus_semanales, dias=dias)
 
@@ -107,29 +88,8 @@ def hacer_reserva(plato):
     lima = pytz.timezone('America/Lima')
     dia_actual = datetime.now(lima).weekday()
     
-    # Diccionario con los menús para cada día de la semana
-    menus_semanales = {
-        0: [  # Lunes
-            {"name": "Lunes Opción 1", "description": "Seco con Frejoles", "precio": 11, "image": "lunes1.png"},
-            {"name": "Lunes Opción 2", "description": "Tallarines verdes con pollo a la olla", "precio": 11, "image": "lunes2.png"}
-        ],
-        1: [  # Martes
-            {"name": "Martes Opción 1", "description": "Chicharron de pollo con papas y arroz", "precio": 11, "image": "martes1.png"},
-            {"name": "Martes Opción 2", "description": "Ensalada rusa con milanesa", "precio": 11, "image": "martes2.png"}
-        ],
-        2: [  # Miércoles
-            {"name": "Miércoles Opción 1", "description": "Arroz Chaufa con cecina", "precio": 11, "image": "miercoles1.png"},
-            {"name": "Miércoles Opción 2", "description": "Macarrones con Pollo", "precio": 11, "image": "miercoles2.png"}
-        ],
-        3: [  # Jueves
-            {"name": "Jueves Opción 1", "description": "Tallarines a la Bolognesa", "precio": 11, "image": "jueves1.png"},
-            {"name": "Jueves Opción 2", "description": "Pachamanca a la Olla", "precio": 11, "image": "jueves2.png"}
-        ],
-        4: [  # Viernes
-            {"name": "Viernes Opción 1", "description": "Tallarines verdes con pollo al horno y huancaina", "precio": 11, "image": "viernes1.png"},
-            {"name": "Viernes Opción 2", "description": "Pure con lomo saltado", "precio": 11, "image": "viernes2.png"}
-        ]
-    }
+    # Obtener el diccionario de menús
+    menus_semanales = obtener_menus_semanales()
     
     # Buscar el nombre real del plato
     nombre_real_plato = plato
