@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -21,206 +20,117 @@
             <div class="ubicacion-card">
                 <h2>Puerta 2</h2>
                 <div class="mapa-container">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.9771946498745!2d-77.08529262406152!3d-12.045976439125856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b8b99d5555%3A0x12345!2sPrta%202%2C%20Lima%2015081!5e0!3m2!1ses!2spe!4v1673458765123!5m2!1ses!2spe"
-                        width="100%" 
-                        height="300" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy" 
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                    <div class="mapa-estatico">
+                        <img src="https://via.placeholder.com/400x300/4CAF50/white?text=Puerta+2+UNMSM" 
+                             alt="Mapa Puerta 2" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
+                    </div>
                 </div>
                 <div class="ubicacion-info">
                     <p><strong>Dirección:</strong> Prta 2, Lima 15081</p>
-                    <a href="https://maps.app.goo.gl/YTNRtVZCN5QScAhBA" target="_blank" class="btn-direcciones">
-                        Ver en Google Maps
-                    </a>
+                    <p><strong>Coordenadas:</strong> -12.045976, -77.085293</p>
                 </div>
             </div>
 
             <div class="ubicacion-card">
                 <h2>Puerta 7</h2>
                 <div class="mapa-container">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.976341889736!2d-77.08254962406149!3d-12.045786039125945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b5ac8f6743%3A0x54d045c1d9b6e123!2sAv.%20Amezaga%2056%2C%20Lima%2015081!5e0!3m2!1ses!2spe!4v1673458765456!5m2!1ses!2spe"
-                        width="100%" 
-                        height="300" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy" 
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                    <div class="mapa-estatico">
+                        <img src="https://via.placeholder.com/400x300/FF6B35/white?text=Puerta+7+UNMSM" 
+                             alt="Mapa Puerta 7" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
+                    </div>
                 </div>
                 <div class="ubicacion-info">
                     <p><strong>Dirección:</strong> Frente de la puerta 7 - UNMSM, Av. Amezaga 56, Lima 15081</p>
-                    <a href="https://maps.app.goo.gl/wVxfkwRCj7thTURm7" target="_blank" class="btn-direcciones">
-                        Ver en Google Maps
-                    </a>
+                    <p><strong>Coordenadas:</strong> -12.045786, -77.082550</p>
                 </div>
             </div>
         </div>
 
         <div class="ubicacion-finder">
-            <button id="encontrarCercano" class="btn-encontrar">📍 Encontrar Punto Más Cercano</button>
-            <div id="resultado" class="resultado-cercano"></div>
+            <h3>🗺️ Calculadora de Ruta</h3>
+            <form method="POST" action="/calcular-ruta-completa" class="form-ubicacion">
+                <div class="input-group">
+                    <label for="latitud">Tu Latitud:</label>
+                    <input type="number" step="any" name="latitud" id="latitud" 
+                           placeholder="-12.046000" required class="input-coordenada">
+                </div>
+
+                <div class="input-group">
+                    <label for="longitud">Tu Longitud:</label>
+                    <input type="number" step="any" name="longitud" id="longitud" 
+                           placeholder="-77.084000" required class="input-coordenada">
+                </div>
+
+                <button type="button" onclick="obtenerUbicacion()" class="btn-obtener-ubicacion">
+                    📍 Obtener Mi Ubicación
+                </button>
+
+                <button type="submit" class="btn-calcular">🧭 Calcular Ruta Más Corta</button>
+            </form>
+
+            <div class="ayuda-coordenadas">
+                <p><small>💡 <strong>Ayuda:</strong> Si no conoces tus coordenadas, puedes:</small></p>
+                <ul>
+                    <li>Usar Google Maps y hacer clic en tu ubicación</li>
+                    <li>Usar apps como "GPS Coordinates" en tu teléfono</li>
+                    <li>Hacer clic en "Obtener Mi Ubicación" (si tu navegador lo permite)</li>
+                </ul>
+            </div>
         </div>
 
-        <!-- Mapa interactivo para mostrar rutas -->
-        <div id="mapaRuta" class="mapa-ruta" style="display: none;">
-            <h3>🗺️ Ruta al Punto de Recojo</h3>
-            <div id="map" style="height: 400px; width: 100%; border-radius: 10px; margin: 20px 0;"></div>
-            <div id="rutaInfo" class="ruta-info"></div>
+        {% if resultado_ruta %}
+        <div class="resultado-ruta">
+            <div class="ruta-info-card">
+                <h3>🎯 Ruta Calculada</h3>
+                <div class="ruta-detalles">
+                    <p><strong>Destino más cercano:</strong> {{ resultado_ruta.destino_nombre }}</p>
+                    <p><strong>Distancia total:</strong> {{ resultado_ruta.distancia }} km</p>
+                    <p><strong>Tiempo estimado caminando:</strong> {{ resultado_ruta.tiempo }} minutos</p>
+                    <p><strong>Algoritmo usado:</strong> Dijkstra (Camino más corto)</p>
+                </div>
+
+                {% if resultado_ruta.mapa_url %}
+                <div class="mapa-resultado">
+                    <h4>📍 Mapa Interactivo de la Ruta</h4>
+                    <iframe src="{{ resultado_ruta.mapa_url }}" 
+                            width="100%" 
+                            height="400" 
+                            style="border: none; border-radius: 10px;">
+                    </iframe>
+                </div>
+                {% endif %}
+
+                <div class="instrucciones-ruta">
+                    <h4>🚶‍♂️ Instrucciones:</h4>
+                    <ol>
+                        <li>Sal de tu ubicación actual</li>
+                        <li>Dirígete hacia el centro del campus UNMSM</li>
+                        <li>Busca las señalizaciones hacia {{ resultado_ruta.destino_nombre }}</li>
+                        <li>¡Has llegado a tu destino!</li>
+                    </ol>
+                </div>
+            </div>
         </div>
+        {% endif %}
 
         <div class="navigation">
             <a href="/" class="btn-atras">← Volver al Inicio</a>
         </div>
 
         <script>
-        const puntos = [
-            {nombre: "Puerta 2", lat: -12.045976, lng: -77.085293, direccion: "Prta 2, Lima 15081"},
-            {nombre: "Puerta 7", lat: -12.045786, lng: -77.082550, direccion: "Frente de la puerta 7 - UNMSM, Av. Amezaga 56, Lima 15081"}
-        ];
-
-        let map, directionsService, directionsRenderer;
-        let userLocation = null;
-        let puntoCercano = null;
-
-        // Inicializar el mapa de Google Maps
-        function initMap() {
-            map = new google.maps.Map(document.getElementById("map"), {
-                zoom: 15,
-                center: { lat: -12.045881, lng: -77.083922 }, // Centro entre ambos puntos
-                mapTypeId: google.maps.MapTypeId.ROADMAP,
-            });
-            
-            directionsService = new google.maps.DirectionsService();
-            directionsRenderer = new google.maps.DirectionsRenderer({
-                draggable: false,
-                panel: document.getElementById("rutaInfo")
-            });
-            directionsRenderer.setMap(map);
-        }
-
-        // Calcular y mostrar la ruta
-        function calcularRuta(origen, destino) {
-            const request = {
-                origin: origen,
-                destination: destino,
-                travelMode: google.maps.TravelMode.WALKING, // Caminando
-                unitSystem: google.maps.UnitSystem.METRIC,
-                avoidHighways: false,
-                avoidTolls: false,
-            };
-
-            directionsService.route(request, (result, status) => {
-                if (status === "OK") {
-                    directionsRenderer.setDirections(result);
-                    
-                    // Mostrar información adicional de la ruta
-                    const route = result.routes[0];
-                    const leg = route.legs[0];
-                    
-                    document.getElementById("rutaInfo").innerHTML = `
-                        <div class="ruta-detalles">
-                            <h4>📍 Detalles de la Ruta</h4>
-                            <p><strong>Distancia:</strong> ${leg.distance.text}</p>
-                            <p><strong>Tiempo estimado caminando:</strong> ${leg.duration.text}</p>
-                            <p><strong>Desde:</strong> ${leg.start_address}</p>
-                            <p><strong>Hasta:</strong> ${leg.end_address}</p>
-                        </div>
-                    `;
-                } else {
-                    document.getElementById("rutaInfo").innerHTML = `
-                        <p style="color: red;">No se pudo calcular la ruta: ${status}</p>
-                    `;
-                }
-            });
-        }
-
-        document.getElementById('encontrarCercano').addEventListener('click', function() {
+        function obtenerUbicacion() {
             if ("geolocation" in navigator) {
-                this.innerHTML = "🔍 Buscando tu ubicación...";
-                this.disabled = true;
-                
                 navigator.geolocation.getCurrentPosition(function(position) {
-                    userLocation = {
-                        lat: position.coords.latitude,
-                        lng: position.coords.longitude
-                    };
-                    
-                    fetch('/calcular-cercano', {
-                        method: 'POST',
-                        headers: {'Content-Type': 'application/json'},
-                        body: JSON.stringify({lat: userLocation.lat, lng: userLocation.lng})
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        puntoCercano = data;
-                        
-                        document.getElementById('resultado').innerHTML = `
-                            <div class="punto-cercano">
-                                <h3>🎯 Punto más cercano:</h3>
-                                <p><strong>${data.nombre}</strong></p>
-                                <p>${data.direccion}</p>
-                                <p>Distancia: <strong>${data.distancia} km</strong></p>
-                                <button id="verRuta" class="btn-ver-ruta">🗺️ Ver Ruta</button>
-                            </div>
-                        `;
-                        
-                        // Agregar evento al botón "Ver Ruta"
-                        document.getElementById('verRuta').addEventListener('click', function() {
-                            mostrarRuta();
-                        });
-                        
-                        document.getElementById('encontrarCercano').innerHTML = "📍 Encontrar Punto Más Cercano";
-                        document.getElementById('encontrarCercano').disabled = false;
-                    })
-                    .catch(error => {
-                        document.getElementById('resultado').innerHTML = '<p style="color: red;">Error al calcular distancia</p>';
-                        document.getElementById('encontrarCercano').innerHTML = "📍 Encontrar Punto Más Cercano";
-                        document.getElementById('encontrarCercano').disabled = false;
-                    });
+                    document.getElementById('latitud').value = position.coords.latitude;
+                    document.getElementById('longitud').value = position.coords.longitude;
+                    alert('¡Ubicación obtenida! Ahora puedes calcular la ruta.');
                 }, function(error) {
-                    document.getElementById('resultado').innerHTML = '<p style="color: red;">No se pudo obtener tu ubicación. Activa el GPS y permite el acceso.</p>';
-                    document.getElementById('encontrarCercano').innerHTML = "📍 Encontrar Punto Más Cercano";
-                    document.getElementById('encontrarCercano').disabled = false;
+                    alert('No se pudo obtener tu ubicación. Por favor, ingrésala manualmente.');
                 });
             } else {
-                document.getElementById('resultado').innerHTML = '<p style="color: red;">Tu navegador no soporta geolocalización</p>';
-            }
-        });
-
-        function mostrarRuta() {
-            if (userLocation && puntoCercano) {
-                // Mostrar el contenedor del mapa
-                document.getElementById('mapaRuta').style.display = 'block';
-                
-                // Scroll suave hacia el mapa
-                document.getElementById('mapaRuta').scrollIntoView({ 
-                    behavior: 'smooth' 
-                });
-                
-                // Inicializar el mapa si no está inicializado
-                if (!map) {
-                    initMap();
-                }
-                
-                // Calcular y mostrar la ruta
-                setTimeout(() => {
-                    calcularRuta(
-                        new google.maps.LatLng(userLocation.lat, userLocation.lng),
-                        new google.maps.LatLng(puntoCercano.lat, puntoCercano.lng)
-                    );
-                }, 500);
+                alert('Tu navegador no soporta geolocalización. Por favor, ingresa las coordenadas manualmente.');
             }
         }
-        </script>
-        
-        <!-- Google Maps API -->
-        <script async defer
-            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBOti4mM-6x9WDnZIjIeyEU21OpBXqWBgw&callback=initMap&libraries=geometry">
         </script>
     </div>
 </body>
