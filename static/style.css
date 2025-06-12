@@ -593,6 +593,67 @@ body.menu-page {
     font-size: 1rem;
 }
 
+.btn-ver-ruta {
+    background-color: #FF6B35;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+.btn-ver-ruta:hover {
+    background-color: #E55A2B;
+    transform: translateY(-2px);
+}
+
+.mapa-ruta {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mapa-ruta h3 {
+    text-align: center;
+    color: #333;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.ruta-detalles {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    border-left: 4px solid #4CAF50;
+}
+
+.ruta-detalles h4 {
+    color: #4CAF50;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.ruta-detalles p {
+    margin: 0.8rem 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.ruta-info {
+    margin-top: 1rem;
+}
+
 /* =======================
    PÁGINA NOSOTROS
    ======================= */

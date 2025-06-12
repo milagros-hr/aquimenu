@@ -260,7 +260,7 @@ def calcular_cercano():
         distancia = calcular_distancia(user_lat, user_lng, punto['lat'], punto['lng'])
         if distancia < distancia_minima:
             distancia_minima = distancia
-            punto_cercano = punto
+            punto_cercano = punto.copy()  # Hacer una copia para no modificar el original
             punto_cercano['distancia'] = round(distancia, 2)
     
     return jsonify(punto_cercano)
