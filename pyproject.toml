@@ -6,8 +6,5 @@ authors = ["Your Name <you@example.com>"]
 requires-python = ">=3.11"
 dependencies = [
     "flask>=3.1.1",
-    "folium>=0.19.7",
-    "networkx>=3.5",
     "pytz>=2025.2",
-    "requests>=2.32.4",
 ]

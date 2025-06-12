@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body class="reservar-page"> <div class="container"> {% if mensaje %}
-        <div class="mensaje-container"> <h2>{{ mensaje }}</h2>  </div>
+        <div class="mensaje-container"> <h2>{{ mensaje }}</h2> <a href="/" class="btn-atras">Volver al Inicio</a> </div>
         
         {% elif menu_items %}
         <section class="menu-del-dia"> <h2>Menú del Día</h2> <div class="menu-items"> {% for item in menu_items %}
