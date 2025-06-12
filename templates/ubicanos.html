@@ -36,92 +36,19 @@
             </div>
         </div>
 
-        <div class="ubicacion-finder">
-            <h3>🗺️ Calculadora de Ruta</h3>
-            <form method="POST" action="/calcular-ruta-completa" class="form-ubicacion">
-                <div class="input-group">
-                    <label for="latitud">Tu Latitud:</label>
-                    <input type="number" step="any" name="latitud" id="latitud" 
-                           placeholder="-12.046000" required class="input-coordenada">
-                </div>
-
-                <div class="input-group">
-                    <label for="longitud">Tu Longitud:</label>
-                    <input type="number" step="any" name="longitud" id="longitud" 
-                           placeholder="-77.084000" required class="input-coordenada">
-                </div>
-
-                <button type="button" onclick="obtenerUbicacion()" class="btn-obtener-ubicacion">
-                    📍 Obtener Mi Ubicación
-                </button>
-
-                <button type="submit" class="btn-calcular">🧭 Calcular Ruta Más Corta</button>
-            </form>
-
-            <div class="ayuda-coordenadas">
-                <p><small>💡 <strong>Ayuda:</strong> Si no conoces tus coordenadas, puedes:</small></p>
-                <ul>
-                    <li>Usar Google Maps y hacer clic en tu ubicación</li>
-                    <li>Usar apps como "GPS Coordinates" en tu teléfono</li>
-                    <li>Hacer clic en "Obtener Mi Ubicación" (si tu navegador lo permite)</li>
-                </ul>
-            </div>
+        <div class="calculadora-ruta-section">
+            <h3>🗺️ ¿Necesitas calcular una ruta?</h3>
+            <p>Usa nuestra calculadora de rutas para encontrar el camino más corto a tu punto de recojo</p>
+            <a href="/calculadora-ruta" class="btn-calculadora-ruta">
+                🧭 Ir a Calculadora de Ruta
+            </a>
         </div>
-
-        {% if resultado_ruta %}
-        <div class="resultado-ruta">
-            <div class="ruta-info-card">
-                <h3>🎯 Ruta Calculada</h3>
-                <div class="ruta-detalles">
-                    <p><strong>Destino más cercano:</strong> {{ resultado_ruta.destino_nombre }}</p>
-                    <p><strong>Distancia total:</strong> {{ resultado_ruta.distancia }} km</p>
-                    <p><strong>Tiempo estimado caminando:</strong> {{ resultado_ruta.tiempo }} minutos</p>
-                    <p><strong>Algoritmo usado:</strong> Dijkstra (Camino más corto)</p>
-                </div>
-
-                {% if resultado_ruta.mapa_url %}
-                <div class="mapa-resultado">
-                    <h4>📍 Mapa Interactivo de la Ruta</h4>
-                    <iframe src="{{ resultado_ruta.mapa_url }}" 
-                            width="100%" 
-                            height="400" 
-                            style="border: none; border-radius: 10px;">
-                    </iframe>
-                </div>
-                {% endif %}
-
-                <div class="instrucciones-ruta">
-                    <h4>🚶‍♂️ Instrucciones:</h4>
-                    <ol>
-                        <li>Sal de tu ubicación actual</li>
-                        <li>Dirígete hacia el centro del campus UNMSM</li>
-                        <li>Busca las señalizaciones hacia {{ resultado_ruta.destino_nombre }}</li>
-                        <li>¡Has llegado a tu destino!</li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-        {% endif %}
 
         <div class="navigation">
             <a href="/" class="btn-atras">← Volver al Inicio</a>
         </div>
 
-        <script>
-        function obtenerUbicacion() {
-            if ("geolocation" in navigator) {
-                navigator.geolocation.getCurrentPosition(function(position) {
-                    document.getElementById('latitud').value = position.coords.latitude;
-                    document.getElementById('longitud').value = position.coords.longitude;
-                    alert('¡Ubicación obtenida! Ahora puedes calcular la ruta.');
-                }, function(error) {
-                    alert('No se pudo obtener tu ubicación. Por favor, ingrésala manualmente.');
-                });
-            } else {
-                alert('Tu navegador no soporta geolocalización. Por favor, ingresa las coordenadas manualmente.');
-            }
-        }
-        </script>
+        
     </div>
 </body>
 </html>

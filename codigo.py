@@ -210,6 +210,11 @@ def nosotros():
 def ubicanos():
     return render_template('ubicanos.html')
 
+# Ruta para la calculadora de ruta
+@app.route('/calculadora-ruta')
+def calculadora_ruta():
+    return render_template('calculadora-ruta.html')
+
 # Ruta para calcular ruta completa con mapa
 @app.route('/calcular-ruta-completa', methods=['POST'])
 def calcular_ruta_completa():
@@ -350,11 +355,11 @@ def calcular_ruta_completa():
             'mapa_url': '/static/mapa_ruta.html'
         }
         
-        return render_template('ubicanos.html', resultado_ruta=resultado)
+        return render_template('calculadora-ruta.html', resultado_ruta=resultado)
         
     except Exception as e:
         error_msg = f"Error al calcular la ruta: {str(e)}"
-        return render_template('ubicanos.html', error=error_msg)
+        return render_template('calculadora-ruta.html', error=error_msg)
 
 # Ruta para calcular el punto de recojo más cercano
 @app.route('/calcular-cercano', methods=['POST'])
