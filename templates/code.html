@@ -15,19 +15,20 @@
             <a href="/">INICIO</a>
             <a href="/menu">MENÚ SEMANAL</a>
             <a href="/reservar">RESERVAR</a>
-            <a href="#reseñas">RESEÑAS</a>
+            <a href="/resenas">RESEÑAS</a>
             <a href="/nosotros">NOSOTROS</a>
             <a href="/ubicanos">UBICANOS</a>
             <a href="/contacto">CONTACTO</a>
+            <a href="/admin" class="btn-admin">🔒 Admin</a>
         </nav>
-        
-    
-        
+
+
+
         <h1>Aquimenu</h1>
         <p>DELICIOSOS MENÚS A TU ALCANCE</p>
-        
 
-        
+
+
         <a href="/nosotros" class="triangulo-abajo"></a>
     </header>
     <div class="chatbot-container">
@@ -43,8 +44,44 @@
             <a href="/?q=0"><button>¿Dónde encuentro el menú?</button></a>
             <a href="/?q=1"><button>¿Cómo hago una reserva?</button></a>
             <a href="/?q=2"><button>¿Cuáles son los horarios de atención?</button></a>
-            <a href="/?q=3"><button>¿Dónde puedo ver mis reservas?</button></a>
+            <a href="/?q=3"><button>¿Cuál es su biografía?</button></a>
+            <a href="/?q=4"><button>¿Cómo puedo contactarlos?</button></a>
         </div>
     </div>
-</body>
-</html>
+<main>
+        <!-- Estado de Reservas -->
+        {% if estado_servicio %}
+        <section class="estado-reservas-container">
+            <h2 class="estado-reservas-titulo">📋 Estado de tu Reserva</h2>
+            <div class="estado-actual">
+                {% if estado_servicio.estado == 'cerrado' %}
+                    🔴 {{ estado_servicio.descripcion }}
+                {% elif estado_servicio.estado == 'cocinando' %}
+                    🟡 {{ estado_servicio.descripcion }}
+                {% elif estado_servicio.estado == 'en-ruta' %}
+                    🔵 {{ estado_servicio.descripcion }}
+                {% elif estado_servicio.estado == 'listo' %}
+                    🟢 {{ estado_servicio.descripcion }}
+                {% else %}
+                    ℹ️ {{ estado_servicio.descripcion }}
+                {% endif %}
+            </div>
+            <div class="estado-descripcion">
+                {% if estado_servicio.estado == 'cerrado' %}
+                    Mantente atento, pronto comenzaremos a preparar los pedidos del día.
+                {% elif estado_servicio.estado == 'cocinando' %}
+                    Nuestro equipo está preparando cuidadosamente todos los pedidos.
+                {% elif estado_servicio.estado == 'en-ruta' %}
+                    Los repartidores están llevando los pedidos a los puntos de recojo.
+                {% elif estado_servicio.estado == 'listo' %}
+                    ¡Tu pedido está listo! Puedes ir a recogerlo al punto que seleccionaste.
+                {% endif %}
+                <br><br>
+                <small style="opacity: 0.8;">
+                    Última actualización: {{ estado_servicio.get('fecha_actualizacion', 'No disponible') }}
+                </small>
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="faq-section">

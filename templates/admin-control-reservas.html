@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Reservas - Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .control-reservas-container {
+            
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .control-panel {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .control-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .estado-actual {
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .habilitado {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .deshabilitado {
+            background: linear-gradient(135deg, #f44336, #da190b);
+            color: white;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .btn-control {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-habilitar {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .btn-deshabilitar {
+            background: linear-gradient(135deg, #f44336, #da190b);
+            color: white;
+        }
+
+        .btn-control:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .mensaje-info {
+            background: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 4px solid #2196F3;
+        }
+    </style>
+</head>
+<body class="control-reservas-container">
+    <div class="control-panel">
+        <h1 class="control-title">🔒 Control de Reservas</h1>
+        
+        <div class="estado-actual {{ 'habilitado' if reservas_habilitadas else 'deshabilitado' }}">
+            {% if reservas_habilitadas %}
+                ✅ Las reservas están HABILITADAS
+            {% else %}
+                ❌ Las reservas están DESHABILITADAS
+            {% endif %}
+        </div>
+
+        <div class="mensaje-info">
+            <p><strong>¿Qué hace esta función?</strong></p>
+            <p>• <strong>Habilitar:</strong> Los usuarios pueden hacer reservas normalmente</p>
+            <p>• <strong>Deshabilitar:</strong> Se bloquean todas las reservas y se muestra un mensaje informativo</p>
+        </div>
+
+        <div class="control-buttons">
+            {% if not reservas_habilitadas %}
+                <a href="/toggle-reservas/habilitar" class="btn-control btn-habilitar"
+                   onclick="return confirm('¿Seguro que quieres HABILITAR las reservas?')">
+                    ✅ Habilitar Reservas
+                </a>
+            {% endif %}
+            
+            {% if reservas_habilitadas %}
+                <a href="/toggle-reservas/deshabilitar" class="btn-control btn-deshabilitar"
+                   onclick="return confirm('¿Seguro que quieres DESHABILITAR las reservas? Los usuarios no podrán reservar.')">
+                    ❌ Deshabilitar Reservas
+                </a>
+            {% endif %}
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <a href="/admin" class="admin-link">← Volver al Panel Admin</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar Estado del Servicio - Aquimenu</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-page">
+    <div class="admin-container">
+        <h1>📊 Estado del Servicio</h1>
+
+        <div class="estado-actual">
+            <h2>Estado Actual:</h2>
+            <div class="estado-display" style="font-size: 1.5rem; margin: 1rem 0; padding: 1rem; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                <strong>{{ estado_actual.estado.title() }}:</strong> {{ estado_actual.descripcion }}
+            </div>
+            <p style="font-size: 0.9rem; opacity: 0.8;">
+                Última actualización: {{ estado_actual.get('fecha_actualizacion', 'No disponible') }}
+            </p>
+        </div>
+
+        <div class="admin-sections" style="margin-top: 2rem;">
+            <div class="admin-box">
+                <h2>🔴 Cerrado</h2>
+                <p>El servicio aún no ha iniciado</p>
+                <a href="/actualizar-estado/cerrado" class="btn-estado cerrado" 
+                   onclick="return confirm('¿Cambiar estado a CERRADO?');">
+                    Aún no abrimos
+                </a>
+            </div>
+
+            <div class="admin-box">
+                <h2>🟡 Cocinando</h2>
+                <p>Los pedidos se están preparando</p>
+                <a href="/actualizar-estado/cocinando" class="btn-estado cocinando"
+                   onclick="return confirm('¿Cambiar estado a COCINANDO?');">
+                    Ya estamos cocinando
+                </a>
+            </div>
+
+            <div class="admin-box">
+                <h2>🔵 En Ruta</h2>
+                <p>Los pedidos están siendo entregados</p>
+                <a href="/actualizar-estado/en-ruta" class="btn-estado en-ruta"
+                   onclick="return confirm('¿Cambiar estado a EN RUTA?');">
+                    Ya estamos en ruta
+                </a>
+            </div>
+
+            <div class="admin-box">
+                <h2>🟢 Listo</h2>
+                <p>Los pedidos ya están disponibles</p>
+                <a href="/actualizar-estado/listo" class="btn-estado listo"
+                   onclick="return confirm('¿Cambiar estado a LISTO?');">
+                    Ya llegó tu pedido
+                </a>
+            </div>
+        </div>
+
+        <!-- Formulario personalizado -->
+        <div class="admin-box" style="margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <h2>✏️ Mensaje Personalizado</h2>
+            <form method="POST" style="text-align: left;">
+                <div class="form-group">
+                    <label for="estado">Estado:</label>
+                    <select name="estado" id="estado" required style="padding: 10px; border-radius: 5px; border: 1px solid #ddd; width: 100%;">
+                        <option value="cerrado">Cerrado</option>
+                        <option value="cocinando">Cocinando</option>
+                        <option value="en-ruta">En Ruta</option>
+                        <option value="listo">Listo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="descripcion">Descripción personalizada:</label>
+                    <input type="text" name="descripcion" id="descripcion" 
+                           placeholder="Escribe un mensaje personalizado..." 
+                           style="padding: 10px; border-radius: 5px; border: 1px solid #ddd; width: 100%;">
+                </div>
+                <button type="submit" class="admin-btn" style="background-color: #4CAF50; color: white; width: 100%;">
+                    Actualizar Estado
+                </button>
+            </form>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="/admin" class="admin-link">← Volver al Panel Admin</a>
+        </div>
+    </div>
+</body>
+</html>

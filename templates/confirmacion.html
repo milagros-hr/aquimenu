@@ -16,8 +16,10 @@
             <p><strong>Hora de Recojo:</strong> {{ hora_recojo }}</p>
             <p><strong>Punto de Recojo:</strong> {{ punto_recojo }}</p>
             <p><strong>Fecha y Hora de la reserva:</strong> {{ fecha_hora }}</p>
+            <p><strong>Ticket de Reserva:</strong> <span style="color:#007bff;">{{ ticket }}</span></p>
         </div>
         <a href="/" class="btn">Volver al Menú</a>
+        <a href="/escribir-resena/{{ nombre }}/{{ correo }}/{{ plato }}" class="btn" style="background-color: #4CAF50; margin-left: 10px;">✍️ Escribir Reseña</a>
     </div>
 </body>
 </html>

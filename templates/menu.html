@@ -5,10 +5,26 @@
     <title>Menú Semanal - Aquimenu</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-    <body class="menu-page">
+<body class="menu-page">
     <div class="container">
         <h1>Menú Semanal</h1>
+        {% if recomendados and recomendados|length > 0 %}
+        <section class="menu-del-dia">
+            <h2>⭐ Recomendaciones: Platos más pedidos</h2>
+            <div class="menu-items">
+                {% for item in recomendados %}
+                <div class="menu-item">
+                    <img src="/static/images/{{ item.image }}" alt="{{ item.name }}" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <h3>{{ item.name }}</h3>
+                        <p class="description">{{ item.description }}</p>
+                        <p class="precio"><strong>Precio:</strong> S/{{ item.precio }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
         {% for i in range(5) %}
             <section class="menu-del-dia">
                 <h2>{{ dias[i] }}</h2>
